@@ -1,0 +1,25 @@
+# Copiar a config.yaml y ajustar. config.yaml no se sube a git.
+
+model_path: models/pose_landmarker_lite.task
+fps: 5            # cuadros por segundo analizados por cámara
+frame_width: 640  # los cuadros se reducen a este ancho antes de analizarlos
+
+cameras:
+  - name: sala
+    # App de cámara IP en el celular (ejemplo: http://IP:8080/video).
+    # Para probar con la webcam de la compu, usar: source: 0
+    source: http://192.168.1.50:8080/video
+    # Zonas donde estar acostado es normal (sofá, cama).
+    # Rectángulos [x1, y1, x2, y2] en proporción de la imagen, de 0 a 1.
+    ignore_zones: []
+
+fall:
+  horizontal_angle_deg: 60  # inclinación del torso (0 = de pie) para contar como "en el suelo"
+  hold_seconds: 20          # tiempo en el suelo antes de alertar
+  grace_seconds: 5          # huecos de detección que se toleran sin reiniciar la cuenta
+  recover_seconds: 10       # tiempo sin nadie en el suelo para rearmar la alerta
+  min_visibility: 0.5       # confianza mínima de hombros y caderas
+
+alerts:
+  attach_skeleton: true     # adjunta la silueta de "palitos", nunca la imagen real
+  offline_seconds: 60       # avisa si una cámara deja de responder
